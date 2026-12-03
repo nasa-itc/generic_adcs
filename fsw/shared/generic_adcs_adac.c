@@ -1556,11 +1556,11 @@ static void AC_inertial(Generic_ADCS_GNC_Tlm_Payload_t *GNC, Generic_ADCS_AC_Ine
             GNC->qErr[i] = ACS->qErr[i];
         }
 
-        /*..Limit B<-B quaterion Error */
+        /*..Limit B<-B quaterion Error (phiErr_max is configured in degrees; phiErr is in radians) */
         phiErr = 2.0 * arccos(ACS->qErr[3]);
-        if (phiErr > ACS->phiErr_max)
+        if (phiErr > ACS->phiErr_max * D2R)
         {
-            phiErr    = ACS->phiErr_max;
+            phiErr    = ACS->phiErr_max * D2R;
             e_axis[0] = ACS->qErr[0];
             e_axis[1] = ACS->qErr[1];
             e_axis[2] = ACS->qErr[2];
